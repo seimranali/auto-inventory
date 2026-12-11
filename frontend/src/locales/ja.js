@@ -40,7 +40,7 @@ const JA = {
 
   // ---- Vehicle fields ----
   Vehicle: '車両', Vehicles: '車両', 'Stock #': '在庫番号', 'Stock No *': '在庫番号 *', Make: 'メーカー', 'Make *': 'メーカー *',
-  Model: '車種', 'Model *': '車種 *', Variant: 'グレード', 'Variant / Grade': 'グレード', Year: '年式', 'Manufacture Year': '年式',
+  Model: '車種', 'Model *': '車種 *', Variant: 'グレード', 'Variant / Grade': 'グレード', Year: '年式', 'Manufacture Year': '年式', '2008 or H20 / R3': '2008 または H20 / R3',
   'Reg. Year': '登録年', 'Registration Year': '登録年', 'Reg. No': '登録番号', 'Registration No': '登録番号',
   Chassis: '車台番号', 'Chassis / VIN': '車台番号', 'Chassis / VIN No': '車台番号', 'Engine No': 'エンジン番号',
   Color: '色', Mileage: '走行距離', 'Mileage (km)': '走行距離 (km)', Engine: '排気量', 'Engine (cc)': '排気量 (cc)', CC: '排気量',
@@ -60,7 +60,7 @@ const JA = {
   'Freight / Shipping': '陸送・輸送費', 'Freight / shipping': '陸送・輸送費', 'Duty & Taxes': '関税・税金', 'Duty & taxes': '関税・税金',
   'Repair / Recondition': '修理・整備費', 'Repair / recondition': '修理・整備費', 'Other Costs': 'その他費用', 'Other costs': 'その他費用',
   'Total Cost': '総原価', 'Total cost': '総原価', 'Total landed cost': '総原価（諸費用込）', Cost: '原価',
-  'Asking Price': '販売希望価格', Asking: '希望価格', 'Asking price': '販売希望価格', 'Seller (Party)': '仕入先',
+  'Asking Price': '販売希望価格', Asking: '希望価格', 'Asking price': '販売希望価格', 'Purchased From': '仕入先',
   'Supplier / Auction': '仕入先・会場', 'Agent / Supplier': '代行業者', 'Won at auction': 'オークション落札',
   'Bought at auction (IN)': 'オークション仕入（入庫）', 'Purchased (IN)': '仕入（入庫）', 'Added to inventory': '在庫登録', 'Awaiting sale': '販売待ち',
 

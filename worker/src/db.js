@@ -2,7 +2,7 @@
 
 export const VEHICLE_FIELDS = [
   ['stock_no', 'TEXT'], ['chassis_no', 'TEXT'], ['engine_no', 'TEXT'], ['make', 'TEXT'], ['model', 'TEXT'],
-  ['variant', 'TEXT'], ['year', 'INTEGER'], ['reg_year', 'INTEGER'], ['reg_no', 'TEXT'], ['color', 'TEXT'],
+  ['variant', 'TEXT'], ['year', 'TEXT'], ['reg_year', 'INTEGER'], ['reg_no', 'TEXT'], ['color', 'TEXT'],
   ['mileage', 'INTEGER'], ['engine_cc', 'INTEGER'], ['fuel', 'TEXT'], ['transmission', 'TEXT'],
   ['body_type', 'TEXT'], ['drive', 'TEXT'], ['seats', 'INTEGER'], ['doors', 'INTEGER'], ['steering', 'TEXT'],
   ['condition', 'TEXT'], ['features', 'TEXT'],

@@ -12,7 +12,8 @@ fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 export const VEHICLE_FIELDS = [
   // Identity & specs
   ['stock_no', 'NVARCHAR(100)'], ['chassis_no', 'NVARCHAR(200)'], ['engine_no', 'NVARCHAR(200)'], ['make', 'NVARCHAR(200)'], ['model', 'NVARCHAR(200)'],
-  ['variant', 'NVARCHAR(200)'], ['year', 'INT'], ['reg_year', 'INT'], ['reg_no', 'NVARCHAR(100)'], ['color', 'NVARCHAR(100)'],
+  // year is text, not a number: Japanese records write the era year, e.g. H20 (平成20) or R3 (令和3)
+  ['variant', 'NVARCHAR(200)'], ['year', 'NVARCHAR(20)'], ['reg_year', 'INT'], ['reg_no', 'NVARCHAR(100)'], ['color', 'NVARCHAR(100)'],
   ['mileage', 'INT'], ['engine_cc', 'INT'], ['fuel', 'NVARCHAR(50)'], ['transmission', 'NVARCHAR(50)'],
   ['body_type', 'NVARCHAR(100)'], ['drive', 'NVARCHAR(50)'], ['seats', 'INT'], ['doors', 'INT'], ['steering', 'NVARCHAR(50)'],
   ['condition', 'NVARCHAR(50)'], ['features', 'NVARCHAR(MAX)'],
@@ -191,6 +192,9 @@ async function initSchema(p) {
     ${VEHICLE_FIELDS.map(([n, t]) => `[${n}] ${t}`).join(', ')},
     auction_sheet NVARCHAR(200), created_at NVARCHAR(30) DEFAULT ${NOW}, updated_at NVARCHAR(30)`);
   await addMissing('vehicles', VEHICLE_FIELDS);
+  // year used to be INT; widen it to text so era years (H20, R3) can be entered. Existing numbers convert as-is.
+  await q(`IF EXISTS (SELECT 1 FROM sys.columns WHERE object_id = OBJECT_ID('vehicles') AND name = 'year' AND system_type_id = TYPE_ID('int'))
+    ALTER TABLE vehicles ALTER COLUMN [year] NVARCHAR(20)`);
   await index('ux_vehicles_stock', 'CREATE UNIQUE INDEX ux_vehicles_stock ON vehicles(stock_no) WHERE stock_no IS NOT NULL');
   await table('vehicle_images', `id NVARCHAR(64) PRIMARY KEY,
     vehicle_id NVARCHAR(64) NOT NULL REFERENCES vehicles(id) ON DELETE CASCADE,

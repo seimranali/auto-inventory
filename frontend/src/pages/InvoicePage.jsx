@@ -59,16 +59,20 @@ function useFitToA4() {
 
 export default function InvoicePage() {
   const { id } = useParams();
-  const { company, can } = useAuth();
+  const { companyOf, can } = useAuth();
   const { data: v, error, loading } = useAsync(() => api.vehicle(id), [id]);
   const sheet = useFitToA4();
-  const COMPANY = { ...company, terms: (company?.terms || '').split('\n').filter(Boolean) };
-  const CURRENCY = getCurrency();
-  const jpCo = company?.country === 'Japan';
   if (loading) return <Loader />;
   if (error) return <ErrorBox error={error} />;
-  if (!company) return <Loader />;
   if (v.status !== 'Sold') return <ErrorBox error="This vehicle has not been sold yet." />;
+
+  // Letterhead and currency come from the company that owns the vehicle, not the one being viewed
+  const company = companyOf(v.company_id);
+  if (!company) return <Loader />;
+  const COMPANY = { ...company, terms: (company.terms || '').split('\n').filter(Boolean) };
+  const CURRENCY = company.currency || getCurrency();
+  const money = x => moneyIn(x, CURRENCY);
+  const jpCo = company.country === 'Japan';
 
   const balance = (v.sale_price || 0) - (v.amount_received || 0);
   const cover = v.images?.[0];

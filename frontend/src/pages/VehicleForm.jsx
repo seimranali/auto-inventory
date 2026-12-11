@@ -139,7 +139,8 @@ export default function VehicleForm() {
           <Select {...p} name="model" label="Model *" loadOptions={loadField('model', { make: v.make })} loadDeps={[v.make]}
             creatable sortable placeholder={v.make ? `Select ${v.make} model` : 'Select model'} />
           <Select {...p} name="variant" label="Variant / Grade" loadOptions={loadField('variant')} creatable />
-          <Input {...p} name="year" label="Manufacture Year" type="number" min="1950" max="2100" />
+          {/* Free text: Japanese records use the era year (H20 = 平成20 = 2008, R3 = 令和3 = 2021) */}
+          <Input {...p} name="year" label="Manufacture Year" maxLength={20} placeholder="2008 or H20 / R3" />
           <Input {...p} name="reg_year" label="Registration Year" type="number" min="1950" max="2100" />
           <Input {...p} name="reg_no" label="Registration No" />
           <Select {...p} name="color" label="Color" creatable sortable loadOptions={loadField('color')}
@@ -162,7 +163,7 @@ export default function VehicleForm() {
         <FormGrid>
           <DateField {...p} name="purchase_date" label="Purchase Date" max={today()} />
           <Select {...p} name="purchase_source" label="Purchase Source" options={C.PURCHASE_SOURCES} />
-          <Field label="Seller (Party)" wide>
+          <Field label="Purchased From" wide>
             <PartyPicker role="Seller" value={v.seller_party_id} onSelect={pickSeller} placeholder="Search sellers, auction houses, dealers…" />
           </Field>
           <Input {...p} name="purchase_price" label="Purchase Price" type="number" min="0" step="any" />

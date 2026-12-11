@@ -3,7 +3,7 @@
 CREATE TABLE IF NOT EXISTS vehicles (
   id TEXT PRIMARY KEY,
   stock_no TEXT, chassis_no TEXT, engine_no TEXT, make TEXT, model TEXT, variant TEXT,
-  year INTEGER, reg_year INTEGER, reg_no TEXT, color TEXT, mileage INTEGER, engine_cc INTEGER,
+  year TEXT, reg_year INTEGER, reg_no TEXT, color TEXT, mileage INTEGER, engine_cc INTEGER,
   fuel TEXT, transmission TEXT, body_type TEXT, drive TEXT, seats INTEGER, doors INTEGER, steering TEXT,
   condition TEXT, features TEXT,
   purchase_date TEXT, purchase_source TEXT, supplier TEXT, auction_house TEXT, lot_no TEXT, auction_date TEXT,
